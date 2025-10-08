@@ -23,7 +23,7 @@ class SettingsScreen extends StatelessWidget {
             children: [
               ProfileSection(authProvider: authProvider),
               const SizedBox(height: 20),
-              GuestActionsSection(authProvider: authProvider),
+              // GuestActionsSection(authProvider: authProvider),
               if (authProvider.isGuestMode) const SizedBox(height: 20),
               SettingsSection(
                 authProvider: authProvider,

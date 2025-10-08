@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:kas_finance_app/app/theme/app_theme.dart';
-import 'package:kas_finance_app/app/widgets/custom_divider.dart';
-import 'package:kas_finance_app/app/widgets/custom_form_field.dart';
-import 'package:kas_finance_app/app/widgets/custom_text_button.dart';
-import 'package:kas_finance_app/app/widgets/social_button.dart';
-import 'package:kas_finance_app/core/widgets/app_button.dart';
-import 'package:kas_finance_app/providers/auth_provider.dart';
+import '../../app/theme/app_theme.dart';
+import '../../app/widgets/custom_divider.dart';
+import '../../app/widgets/custom_form_field.dart';
+import '../../app/widgets/custom_text_button.dart';
+import '../../app/widgets/social_button.dart';
+import '../../core/widgets/app_button.dart';
+import '../../providers/auth_provider.dart';
 import 'package:provider/provider.dart';
 import 'signup_screen.dart';
 
@@ -67,6 +67,8 @@ class _LoginScreenState extends State<LoginScreen>
 
   Future<void> _signInWithGoogle() async {
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    // Ensure account picker appears by clearing any cached session first
+    await authProvider.signOut();
     final success = await authProvider.signInWithGoogle();
 
     if (success && mounted) {
@@ -108,7 +110,7 @@ class _LoginScreenState extends State<LoginScreen>
   void _navigateToSignUp() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const SignUpScreen()),
+      MaterialPageRoute<void>(builder: (context) => const SignUpScreen()),
     );
   }
 
@@ -340,7 +342,7 @@ class _LoginScreenState extends State<LoginScreen>
   }
 
   void _showForgotPasswordDialog() {
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (context) => const _ForgotPasswordDialog(),
     );

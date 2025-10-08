@@ -27,6 +27,8 @@ class SettingsSection extends StatelessWidget {
           _buildLanguageTile(),
           const Divider(),
           _buildCategoryManagementTile(),
+          const Divider(),
+          // _buildSignOutTile(),
         ],
       ),
     );
@@ -96,6 +98,21 @@ class SettingsSection extends StatelessWidget {
               builder: (context) => const CategoryManagementScreen(),
             ),
           );
+        },
+      ),
+    );
+  }
+
+  Widget _buildSignOutTile() {
+    return Builder(
+      builder: (context) => ListTile(
+        leading: const Icon(Icons.logout, color: Colors.red),
+        title: const Text('Sign out'),
+        trailing: const Icon(Icons.chevron_right, color: Colors.red),
+        onTap: () async {
+          await authProvider.signOut();
+          // ignore: use_build_context_synchronously
+          Navigator.of(context).pushNamedAndRemoveUntil('/login', (r) => false);
         },
       ),
     );

@@ -86,15 +86,15 @@ class _MainScreenState extends State<MainScreen> {
       floatingActionButton: _currentIndex == 0 || _currentIndex == 1
           ? Consumer<AuthProvider>(
               builder: (context, authProvider, child) {
-                if (authProvider.isGuestMode) {
-                  return FloatingActionButton.extended(
-                    onPressed: () => _showGuestSignUpPrompt(context),
-                    backgroundColor: theme.colorScheme.primary,
-                    foregroundColor: Colors.white,
-                    icon: const Icon(Icons.person_add),
-                    label: const Text('Sign Up'),
-                  );
-                }
+                // if (authProvider.isGuestMode) {
+                //   return FloatingActionButton.extended(
+                //     onPressed: () => _showGuestSignUpPrompt(context),
+                //     backgroundColor: theme.colorScheme.primary,
+                //     foregroundColor: Colors.white,
+                //     icon: const Icon(Icons.person_add),
+                //     label: const Text('Sign Up'),
+                //   );
+                // }
                 return FloatingActionButton(
                   onPressed: () => _showAddTransactionModal(context),
                   backgroundColor: theme.colorScheme.primary,

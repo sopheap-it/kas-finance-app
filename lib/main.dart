@@ -10,14 +10,13 @@ import 'screens/auth/login_screen.dart';
 import 'screens/auth/signup_screen.dart';
 import 'features/main/main_screen.dart';
 import 'app/theme/app_theme.dart';
-import 'firebase_options.dart';
 import 'flavors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Initialize Firebase (let Android/iOS read from google-services files per flavor)
+  await Firebase.initializeApp();
 
   // Initialize notifications
   // await NotificationService.init();
